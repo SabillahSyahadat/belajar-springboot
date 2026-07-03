@@ -8,4 +8,5 @@ import com.crud.toko.model.Pelanggan;
 @Repository
 public interface PelangganRepository extends JpaRepository<Pelanggan, Long> {
     
+    Pelanggan findByEmail(String email);
 }
