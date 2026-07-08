@@ -19,4 +19,18 @@ public class AuthServiceImpl implements AuthService{
     public Pelanggan registerPelanggan(Pelanggan pelanggan) {
         return pelangganRepository.save(pelanggan);
     }
+
+    @Override
+    public Object loginPelanggan(AuthDTO authDTO) {
+
+        Pelanggan pelanggan = pelangganRepository.findByEmail(authDTO.getEmail());
+
+        if(pelanggan == null){
+            return "Gagal Login, Email Tidak Terdaftar";
+        }
+        if(!pelanggan.getPassword().equals(authDTO.getPassword())){
+            return "Gagal Login, Password Salah";
+        }
+        return pelanggan;
+    }
 }

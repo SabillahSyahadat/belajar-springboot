@@ -4,5 +4,5 @@ import com.crud.toko.model.Pelanggan;
 public interface AuthService {
 
     Pelanggan registerPelanggan(Pelanggan pelanggan);
-
+    Object loginPelanggan(AuthDTO authDTO);
 }
