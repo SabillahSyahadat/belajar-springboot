@@ -29,6 +29,6 @@ public class AdminController {
     
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody AuthDTO authDTO){
-        return ResponseEntity.status(HttpStatus.OK).body(adminService.login(authDTO));
+        return ResponseEntity.status(HttpStatus.OK).body(adminService.login(authDTO)); //nanti diubah ke object Admin
     }
 }
